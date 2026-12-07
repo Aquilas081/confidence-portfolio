@@ -35,11 +35,15 @@ export const hero = {
   ],
 };
 
+/**
+ * Four concrete facts for the hero strip. Each one is verifiable elsewhere on
+ * the page — no rounded-up claims, no invented outcomes.
+ */
 export const heroMetrics = [
   { value: "2018", label: "Called to the Nigerian Bar" },
-  { value: "4", label: "Disciplines in practice" },
-  { value: "6", label: "Focus areas across law & data" },
-  { value: "∞", label: "Commitment to iteration" },
+  { value: "2019", label: "Practising in corporate & property law since" },
+  { value: "4", label: "Disciplines: law, data, AI, software" },
+  { value: "20", label: "Technical and legal competencies listed" },
 ];
 
 export const about = {
