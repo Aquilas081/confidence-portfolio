@@ -153,13 +153,13 @@ export default async function ArticlePage({ params }: Params) {
                   intersection of law, data and intelligent systems.
                 </p>
               </div>
-              <a
+              <Link
                 href="/#contact"
                 className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-white/14 px-4 py-2 text-[0.75rem] font-medium text-white transition-colors hover:bg-white/[0.06]"
               >
                 Connect
                 <ArrowUpRight className="size-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
-              </a>
+              </Link>
             </div>
           </Reveal>
 

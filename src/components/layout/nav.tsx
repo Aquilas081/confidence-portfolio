@@ -19,6 +19,8 @@ export function SiteNav() {
   const [active, setActive] = useState<string>("");
   const reduce = useReducedMotion();
   const scrimRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLButtonElement>(null);
   const progress = useScrollProgress();
 
   /* Condense the bar once the hero starts leaving. */
@@ -54,13 +56,16 @@ export function SiteNav() {
     return () => observer.disconnect();
   }, [pathname]);
 
-  /* Lock scroll while the mobile sheet is open. */
+  /* Lock scroll while the mobile sheet is open, and manage focus. */
   useEffect(() => {
     if (!open) return;
     const original = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const focusTimer = window.setTimeout(() => closeRef.current?.focus(), 60);
     return () => {
       document.body.style.overflow = original;
+      window.clearTimeout(focusTimer);
+      openerRef.current?.focus();
     };
   }, [open]);
 
@@ -190,11 +195,13 @@ export function SiteNav() {
               </ButtonLink>
 
               <button
+                ref={openerRef}
                 type="button"
                 onClick={() => setOpen(true)}
                 className="grid size-9 place-items-center rounded-full border border-white/10 text-mist-200 transition-colors hover:border-white/25 hover:text-white lg:hidden"
                 aria-label="Open menu"
                 aria-expanded={open}
+                aria-controls="mobile-nav"
               >
                 <Menu className="size-4" aria-hidden />
               </button>
@@ -226,6 +233,7 @@ export function SiteNav() {
               onClick={() => setOpen(false)}
             />
             <motion.nav
+              id="mobile-nav"
               aria-label="Mobile"
               className="absolute inset-x-3 top-3 overflow-hidden rounded-3xl border border-white/10 bg-ink-900/95 pb-6 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]"
               initial={reduce ? false : { y: -20, opacity: 0, scale: 0.985 }}
